@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>MVV | 株式会社ネルフィン</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/keiei-keikaku/support.js"></script>
+</head>
+<body>
+<nav aria-label="ページ切り替え" style="position:fixed;top:14px;right:14px;z-index:99999;display:flex;gap:4px;align-items:center;font-family:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;background:rgba(255,255,255,0.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid #E4E9F2;border-radius:999px;padding:5px;box-shadow:0 4px 14px rgba(11,21,38,0.10);">
+<a href="/keiei-keikaku/" style="font-size:13px;font-weight:700;text-decoration:none;padding:7px 15px;border-radius:999px;color:#3B5BE9;">経営計画書</a>
+<a href="/keiei-keikaku/mvv/" style="font-size:13px;font-weight:700;text-decoration:none;padding:7px 15px;border-radius:999px;color:#fff;background:linear-gradient(90deg,#4353E4,#2E8BF0);">MVV</a>
+<a href="/keiei-keikaku/memo/" style="font-size:13px;font-weight:700;text-decoration:none;padding:7px 15px;border-radius:999px;color:#3B5BE9;">メモ</a>
+</nav>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; background: #EDF1F7; }
+    a { color: #3B5BE9; text-decoration: none; }
+    a:hover { color: #2743C7; }
+  </style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="/keiei-keikaku/deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+  <section data-label="Mission Vision Value" data-screen-label="MVV" style="display: flex; flex-direction: column; background: #FFFFFF; color: #0B1526; font-family: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', sans-serif;">
+    <sc-if value="{{ showAccentBar }}" hint-placeholder-val="{{ true }}">
+      <div style="height: 10px; flex: 0 0 auto; background: linear-gradient(90deg, #4353E4 0%, #2E8BF0 55%, #38B6F8 100%);"></div>
+    </sc-if>
+    <div style="flex: 1; display: flex; flex-direction: column; padding: 72px 110px 64px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 60px;">
+        <h1 style="margin: 0; font-size: 92px; font-weight: 900; letter-spacing: 0.03em; line-height: 1.2;"><span>人とAIでもっと前へ。</span></h1>
+        <sc-if value="{{ showLogo }}" hint-placeholder-val="{{ true }}">
+          <img src="/keiei-keikaku/uploads/logo02.png" alt="Nelfin" style="height: 88px; width: auto; flex: 0 0 auto;">
+        </sc-if>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end;">
+        <div style="display: grid; grid-template-columns: 230px 1fr; column-gap: 56px; align-items: start; padding: 40px 0 36px; border-top: 1px solid #E4E9F2; margin-top: 52px;">
+          <div style="font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.24em; color: #3B5BE9; padding-top: 12px;">MISSION</div>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <h2 style="margin: 0; font-size: 42px; font-weight: 700; line-height: 1.45; letter-spacing: 0.02em;"><span>人の生活と仕事を豊かにし、人の力を最大化する最新技術をつくる。</span></h2>
+            <p style="margin: 0; font-size: 24px; font-weight: 400; line-height: 1.8; color: #4C5871; max-width: 1360px; text-wrap: pretty;">テクノロジーは、人から仕事を奪うためのものではなく、人の可能性を引き出すためにあると私たちは考えます。AIをはじめとする最新技術を、一人ひとりの生活と仕事を豊かにする力に変えていきます。</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 230px 1fr; column-gap: 56px; align-items: start; padding: 40px 0 36px; border-top: 1px solid #E4E9F2;">
+          <div style="font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.24em; color: #3B5BE9; padding-top: 12px;">VISION</div>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <h2 style="margin: 0; font-size: 42px; font-weight: 700; line-height: 1.45; letter-spacing: 0.02em;"><span>どこで戦っても、またネルフィンと言われる会社になる。</span></h2>
+            <p style="margin: 0; font-size: 24px; font-weight: 400; line-height: 1.8; color: #4C5871; max-width: 1360px; text-wrap: pretty;">北陸で積み重ねてきた、期待を超える仕事を、東京へ、そして世界へ。場所が変わっても「またネルフィンに頼みたい」と選ばれ続ける存在を目指します。</p>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 230px 1fr; column-gap: 56px; align-items: start; padding: 40px 0 0; border-top: 1px solid #E4E9F2;">
+          <div style="font-family: 'Poppins', sans-serif; font-size: 24px; font-weight: 600; letter-spacing: 0.24em; color: #3B5BE9; padding-top: 8px;">VALUE</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px;">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <h3 style="margin: 0; font-size: 32px; font-weight: 700; line-height: 1.4; letter-spacing: 0.02em; color: #17264A;"><span>AIの先の、心を読む</span></h3>
+              <p style="margin: 0; font-size: 24px; font-weight: 400; line-height: 1.75; color: #4C5871; text-wrap: pretty;">AIが出したアウトプットに人の目と心を通し、お客様の言葉の裏にある本当の課題まで踏み込んで、期待を超える提案に磨き上げます。</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <h3 style="margin: 0; font-size: 32px; font-weight: 700; line-height: 1.4; letter-spacing: 0.02em; color: #17264A;"><span>息吹を感じる距離で</span></h3>
+              <p style="margin: 0; font-size: 24px; font-weight: 400; line-height: 1.75; color: #4C5871; text-wrap: pretty;">画面越しでは伝わらないものがあります。現場に足を運び、お客様と同じ空気の中で、真正面から向き合います。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</x-import>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;showAccentBar&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;レイアウト&quot;},
+  &quot;showLogo&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;レイアウト&quot;}
+}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      showAccentBar: this.props.showAccentBar ?? true,
+      showLogo: this.props.showLogo ?? true
+    };
+  }
+}
+
+</script>
+</body>
+</html>
