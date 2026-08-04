@@ -113,6 +113,26 @@
   .card h3{margin:0 0 10px;font-size:18px;font-weight:800;}
   .card p:last-child{margin-bottom:0;}
 
+  /* ---------- service logos ---------- */
+  /* 4カード間で見出し行の高さを揃える（Vercelは横長ワードマークのため） */
+  .tool-head{display:flex;align-items:center;gap:12px;margin:0 0 10px;min-height:34px;}
+  .tool-head h3{margin:0;}
+  .tool-logo{
+    height:34px;width:34px;object-fit:contain;flex:none;
+    border-radius:8px;background:#fff;
+  }
+  /* Vercelは横長のワードマーク */
+  .tool-logo.is-wordmark{width:auto;max-width:112px;height:20px;border-radius:0;}
+  /* 本文中に差し込む小さめのロゴ */
+  .inline-logo{
+    display:inline-block;height:1.15em;width:auto;vertical-align:-.2em;margin-right:.25em;
+  }
+  /* ワードマークで名称を表示するカード用（見出し階層は保持する） */
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
   .date-card .date{font-size:22px;font-weight:800;line-height:1.35;margin:0 0 2px;}
   .date-card .time{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 12px;}
   .date-card .place{font-size:14px;color:var(--sub);margin:0;display:flex;align-items:flex-start;gap:6px;}
@@ -568,7 +588,7 @@
         <div class="kicker">01 — TOOLS</div>
         <h3>使用サービス</h3>
         <ul class="plain">
-          <li>開発コミュニケーションは<strong>Slack</strong>、オンラインミーティングは<strong>Google Meet</strong>を使用します。</li>
+          <li>開発コミュニケーションは<img class="inline-logo" src="/hackathon-plan/logos/slack.jpg" alt=""><strong>Slack</strong>、オンラインミーティングは<strong>Google Meet</strong>を使用します。</li>
           <li>いずれも<strong>ネルフィンが契約しているもの</strong>を発行し、参加者に提供します。</li>
           <li>Slackは「チームごとの個別チャンネル」「全体チャンネル」「雑談チャンネル」の3種類を作成します。</li>
           <li><strong>キックオフスライドは全体チャンネルで共有</strong>し、開発期間中いつでも参照できるようにします。セットアップ手順や開発の進め方はこのスライドに集約するため、別途のナレッジサイトは用意しません。</li>
@@ -592,7 +612,7 @@
         <div class="kicker">03 — SUPPORT</div>
         <h3>質問対応の2ステップ</h3>
         <ul class="plain">
-          <li><strong>STEP 1</strong>：軽微な質問は、キックオフスライドの内容を学習させた<strong>専用のChatGPT</strong>がまず対応します。</li>
+          <li><strong>STEP 1</strong>：軽微な質問は、キックオフスライドの内容を学習させた<img class="inline-logo" src="/hackathon-plan/logos/chatgpt.png" alt=""><strong>専用のChatGPT</strong>がまず対応します。</li>
           <li><strong>STEP 2</strong>：解決しない場合に、メンターが対応します。</li>
         </ul>
         <p class="small muted" style="margin-top:12px;">※ 参加者は、Slackで共有したキックオフスライドをいつでも参照できます。</p>
@@ -619,7 +639,10 @@
     <div class="grid2">
       <div class="card">
         <div class="kicker">01</div>
-        <h3>GitHub</h3>
+        <div class="tool-head">
+          <img class="tool-logo" src="/hackathon-plan/logos/github.jpg" alt="GitHub ロゴ">
+          <h3>GitHub</h3>
+        </div>
         <p>チームごとのリポジトリを<strong>メンターが作成</strong>し、全メンバーを招待します。</p>
         <h4>運用ルール</h4>
         <ul class="plain">
@@ -632,12 +655,18 @@
       </div>
       <div class="card">
         <div class="kicker">02</div>
-        <h3>Codex</h3>
+        <div class="tool-head">
+          <img class="tool-logo" src="/hackathon-plan/logos/codex.png" alt="Codex ロゴ">
+          <h3>Codex</h3>
+        </div>
         <p>開発の主軸となる、<strong>ChatGPTのAIコーディングツール</strong>です。参加者は<strong>日本語の指示だけ</strong>で、開発から保存まで行えます。</p>
       </div>
       <div class="card">
         <div class="kicker">03</div>
-        <h3>Supabase</h3>
+        <div class="tool-head">
+          <img class="tool-logo" src="/hackathon-plan/logos/supabase.webp" alt="Supabase ロゴ">
+          <h3>Supabase</h3>
+        </div>
         <p>データベースや認証が必要なチームに案内するサービスです。</p>
         <ul class="plain">
           <li>参加者が利用してよい外部ツールは<strong>Supabaseのみ</strong>とします。</li>
@@ -646,7 +675,10 @@
       </div>
       <div class="card">
         <div class="kicker">04</div>
-        <h3>Vercel</h3>
+        <div class="tool-head">
+          <img class="tool-logo is-wordmark" src="/hackathon-plan/logos/vercel.png" alt="Vercel ロゴ">
+          <h3 class="sr-only">Vercel</h3>
+        </div>
         <p>アプリの公開に使用するサービスです。公開作業は<strong>運営主導でサポート</strong>します。</p>
       </div>
     </div>
