@@ -13,8 +13,7 @@
 <script>
   // TODO: 確定次第、下記のURLを差し替える
   const LINKS = {
-    kickoffSlide: 'https://example.com/placeholder/kickoff-slide',   // キックオフスライド
-    knowledgeSite: 'https://example.com/placeholder/knowledge',      // ナレッジサイト
+    kickoffSlide: 'https://example.com/placeholder/kickoff-slide',   // キックオフスライド（Slackで参加者へ共有）
     questionAI:   'https://example.com/placeholder/question-ai',     // 質問対応AI
   };
 </script>
@@ -92,7 +91,7 @@
   .hero-meta{font-size:15px;color:var(--sub);margin:0;}
   .hero-meta strong{color:var(--ink);font-weight:800;}
 
-  .link-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;}
+  .link-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px;}
   .link-btn{
     display:flex;flex-direction:column;gap:4px;
     border:1px solid var(--line);border-radius:var(--radius);
@@ -279,14 +278,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           キックオフスライド
         </span>
-        <span class="lb-desc">当日投影する説明資料</span>
-      </a>
-      <a class="link-btn" id="link-knowledge" href="#" target="_blank" rel="noopener noreferrer">
-        <span class="lb-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          ナレッジサイト
-        </span>
-        <span class="lb-desc">セットアップ手順・開発の進め方</span>
+        <span class="lb-desc">当日投影し、Slackで参加者へ共有。セットアップ手順・開発の進め方も収録</span>
       </a>
       <a class="link-btn" id="link-ai" href="#" target="_blank" rel="noopener noreferrer">
         <span class="lb-label">
@@ -555,7 +547,7 @@
           </tr>
           <tr>
             <td class="time-cell">16:30 – 16:45</td>
-            <td>開発期間の動き方の案内・クロージング</td>
+            <td>開発期間の動き方の案内・クロージング<span class="note">本スライドをSlackの全体チャンネルで共有し、開発期間中いつでも参照できる旨を案内</span></td>
             <td><span class="owner owner-nl">ネルフィン</span></td>
           </tr>
         </tbody>
@@ -579,6 +571,7 @@
           <li>開発コミュニケーションは<strong>Slack</strong>、オンラインミーティングは<strong>Google Meet</strong>を使用します。</li>
           <li>いずれも<strong>ネルフィンが契約しているもの</strong>を発行し、参加者に提供します。</li>
           <li>Slackは「チームごとの個別チャンネル」「全体チャンネル」「雑談チャンネル」の3種類を作成します。</li>
+          <li><strong>キックオフスライドは全体チャンネルで共有</strong>し、開発期間中いつでも参照できるようにします。セットアップ手順や開発の進め方はこのスライドに集約するため、別途のナレッジサイトは用意しません。</li>
         </ul>
       </div>
       <div class="card">
@@ -599,9 +592,10 @@
         <div class="kicker">03 — SUPPORT</div>
         <h3>質問対応の2ステップ</h3>
         <ul class="plain">
-          <li><strong>STEP 1</strong>：軽微な質問は、スライドとナレッジの内容を学習させた<strong>専用のChatGPT</strong>がまず対応します。</li>
+          <li><strong>STEP 1</strong>：軽微な質問は、キックオフスライドの内容を学習させた<strong>専用のChatGPT</strong>がまず対応します。</li>
           <li><strong>STEP 2</strong>：解決しない場合に、メンターが対応します。</li>
         </ul>
+        <p class="small muted" style="margin-top:12px;">※ 参加者は、Slackで共有したキックオフスライドをいつでも参照できます。</p>
       </div>
       <div class="card">
         <div class="kicker">04 — ESCALATION</div>
@@ -639,7 +633,7 @@
       <div class="card">
         <div class="kicker">02</div>
         <h3>Codex</h3>
-        <p>開発の主軸となるAIコーディングツールです。参加者は<strong>日本語の指示だけ</strong>で、開発から保存まで行えます。</p>
+        <p>開発の主軸となる、<strong>ChatGPTのAIコーディングツール</strong>です。参加者は<strong>日本語の指示だけ</strong>で、開発から保存まで行えます。</p>
       </div>
       <div class="card">
         <div class="kicker">03</div>
@@ -771,7 +765,7 @@ WindowsまたはMacのノートパソコンと、充電器をお持ちくださ�
 パソコンを持ってこられない場合は、お手数ですが事前に運営までご連絡ください。</div>
     </div>
 
-    <p class="small muted" style="margin-top:20px;">※ 運営向け補足：セットアップ手順の詳細は、ナレッジベースに掲載予定です。</p>
+    <p class="small muted" style="margin-top:20px;">※ 運営向け補足：セットアップ手順の詳細はキックオフスライドに収録し、Slackの全体チャンネルで参加者へ共有します。</p>
   </div>
 </section>
 
@@ -789,8 +783,9 @@ WindowsまたはMacのノートパソコンと、充電器をお持ちくださ�
         <ul class="check">
           <li>Slackワークスペースとチャンネルの作成</li>
           <li>チーム編成確定後、<strong>キックオフ前日まで</strong>にメンターがチームごとのGitHubリポジトリを作成し、全メンバーを招待</li>
-          <li>質問対応用ChatGPTの構築</li>
-          <li>キックオフスライドとワークシートの作成</li>
+          <li>質問対応用ChatGPTの構築（キックオフスライドの内容を学習させる）</li>
+          <li>キックオフスライドとワークシートの作成<br><span class="small muted">セットアップ手順・開発の進め方を収録し、開発期間中の参照資料を兼ねる内容にする</span></li>
+          <li>キックオフ後、スライドをSlackの全体チャンネルで参加者へ共有</li>
         </ul>
       </div>
       <div class="card">
@@ -817,7 +812,6 @@ WindowsまたはMacのノートパソコンと、充電器をお持ちくださ�
 <script>
   // ---- 関連資料リンクの割り当て ----
   document.getElementById('link-kickoff').href = LINKS.kickoffSlide;
-  document.getElementById('link-knowledge').href = LINKS.knowledgeSite;
   document.getElementById('link-ai').href = LINKS.questionAI;
 
   // ---- コピーボタン ----
