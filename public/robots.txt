@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+
+# 関係者限定資料（noindex, nofollow / サイトマップ対象外）
+Disallow: /hackathon-plan

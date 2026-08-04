@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<title>想像型ハッカソン 運営計画｜株式会社ネルフィン（関係者限定）</title>
+
+<!-- =========================================================
+     関連資料リンク（差し替えはここだけ）
+     ========================================================= -->
+<script>
+  // TODO: 確定次第、下記のURLを差し替える
+  const LINKS = {
+    kickoffSlide: 'https://example.com/placeholder/kickoff-slide',   // キックオフスライド（Slackで参加者へ共有）
+    questionAI:   'https://example.com/placeholder/question-ai',     // 質問対応AI
+  };
+</script>
+
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#16233a;
+    --sub:#5b6a80;
+    --line:#dde5ef;
+    --soft:#f5f8fc;
+    --soft2:#eaf1fa;
+    --accent:#1a63d8;
+    --accent-dark:#12428f;
+    --accent-soft:#e7f0fe;
+    --alert:#c9401f;
+    --alert-soft:#fdeeea;
+    --good:#12805c;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.85;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  p{margin:0 0 .8em;}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px;}
+  section{padding:88px 0;border-bottom:1px solid var(--line);}
+  section:nth-of-type(even){background:var(--soft);}
+
+  .sec-num{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;
+    padding:4px 14px;margin-bottom:16px;
+  }
+  h2.sec-title{font-size:30px;line-height:1.4;margin:0 0 12px;font-weight:800;letter-spacing:.01em;}
+  h2.sec-title::after{
+    content:"";display:block;width:52px;height:4px;border-radius:2px;
+    background:var(--accent);margin-top:14px;
+  }
+  h3.sub-title{font-size:20px;font-weight:800;margin:44px 0 16px;padding-left:12px;border-left:4px solid var(--accent);}
+  h4{font-size:16px;font-weight:800;margin:0 0 8px;}
+  .lead{font-size:17px;color:var(--sub);margin:0 0 32px;max-width:760px;}
+  .muted{color:var(--sub);}
+  .small{font-size:13px;}
+
+  /* ---------- hero ---------- */
+  .hero{background:#fff;padding:0 0 64px;border-bottom:1px solid var(--line);}
+  .conf-bar{
+    background:var(--accent-dark);color:#fff;padding:10px 0;
+  }
+  .conf-bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .badge-conf{
+    display:inline-block;background:#fff;color:var(--accent-dark);
+    font-size:12px;font-weight:800;letter-spacing:.18em;
+    padding:3px 12px;border-radius:4px;
+  }
+  .conf-note{font-size:13px;font-weight:700;letter-spacing:.04em;}
+
+  .kv{margin:0;background:var(--soft2);}
+  .kv img{width:100%;height:auto;}
+
+  .hero-body{padding-top:48px;}
+  .hero h1{font-size:40px;line-height:1.35;font-weight:800;margin:0 0 12px;letter-spacing:.01em;}
+  .hero .hero-sub{font-size:19px;color:var(--accent);font-weight:700;margin:0 0 24px;}
+  .hero-meta{font-size:15px;color:var(--sub);margin:0;}
+  .hero-meta strong{color:var(--ink);font-weight:800;}
+
+  .link-row{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px;}
+  .link-btn{
+    display:flex;flex-direction:column;gap:4px;
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:#fff;padding:18px 20px;text-decoration:none;color:var(--ink);
+    transition:border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .link-btn:hover{border-color:var(--accent);box-shadow:0 6px 18px rgba(26,99,216,.12);transform:translateY(-2px);}
+  .link-btn .lb-label{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;}
+  .link-btn .lb-label svg{width:17px;height:17px;color:var(--accent);flex:none;}
+  .link-btn .lb-desc{font-size:13px;color:var(--sub);line-height:1.6;}
+
+  /* ---------- cards ---------- */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+  }
+  .card .kicker{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.1em;margin-bottom:8px;}
+  .card h3{margin:0 0 10px;font-size:18px;font-weight:800;}
+  .card p:last-child{margin-bottom:0;}
+
+  /* ---------- service logos ---------- */
+  /* 4カード間で見出し行の高さを揃える（Vercelは横長ワードマークのため） */
+  .tool-head{display:flex;align-items:center;gap:12px;margin:0 0 10px;min-height:34px;}
+  .tool-head h3{margin:0;}
+  .tool-logo{
+    height:34px;width:34px;object-fit:contain;flex:none;
+    border-radius:8px;background:#fff;
+  }
+  /* Vercelは横長のワードマーク */
+  .tool-logo.is-wordmark{width:auto;max-width:112px;height:20px;border-radius:0;}
+  /* 本文中に差し込む小さめのロゴ */
+  .inline-logo{
+    display:inline-block;height:1.15em;width:auto;vertical-align:-.2em;margin-right:.25em;
+  }
+  /* ワードマークで名称を表示するカード用（見出し階層は保持する） */
+  .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  .date-card .date{font-size:22px;font-weight:800;line-height:1.35;margin:0 0 2px;}
+  .date-card .time{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 12px;}
+  .date-card .place{font-size:14px;color:var(--sub);margin:0;display:flex;align-items:flex-start;gap:6px;}
+  .date-card .place svg{width:15px;height:15px;flex:none;margin-top:5px;color:var(--sub);}
+
+  .info-box{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:var(--radius);padding:22px 24px;margin-top:24px;
+  }
+  .info-box dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:10px 20px;}
+  .info-box dt{font-weight:800;font-size:14px;color:var(--accent);}
+  .info-box dd{margin:0;font-size:15px;}
+
+  /* ---------- tables ---------- */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:15px;min-width:600px;}
+  table th,table td{border:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top;}
+  table thead th{background:var(--accent);color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;}
+  table tbody tr:nth-child(even){background:var(--soft);}
+  section:nth-of-type(even) table tbody tr:nth-child(even){background:var(--soft2);}
+  table td.time-cell{white-space:nowrap;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums;}
+  table td .note{display:block;font-size:13px;color:var(--sub);margin-top:4px;}
+
+  .owner{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;white-space:nowrap;}
+  .owner-ab{background:#fff2e2;color:#a15a12;border:1px solid #f0d3ae;}
+  .owner-nl{background:var(--accent-soft);color:var(--accent-dark);border:1px solid #bcd6fa;}
+  .owner-both{background:#eef7f1;color:var(--good);border:1px solid #c6e4d4;}
+
+  .flag-check{
+    display:inline-block;background:var(--alert);color:#fff;font-size:11px;font-weight:800;
+    padding:2px 9px;border-radius:4px;letter-spacing:.08em;margin-left:6px;white-space:nowrap;
+  }
+  tr.need-check td{background:var(--alert-soft) !important;}
+  tr.need-check td:first-child{box-shadow:inset 4px 0 0 var(--alert);}
+
+  /* ---------- mentors ---------- */
+  .mentor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .mentor{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;text-align:center;
+  }
+  .avatar{
+    width:72px;height:72px;border-radius:50%;margin:0 auto 14px;
+    background:linear-gradient(135deg,var(--accent) 0%,#4f8ff0 100%);
+    color:#fff;font-size:26px;font-weight:800;letter-spacing:.02em;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(26,99,216,.22);
+  }
+  .mentor .m-name{font-size:19px;font-weight:800;margin:0 0 4px;}
+  .mentor .m-role{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 12px;min-height:2.6em;line-height:1.4;}
+  .mentor .m-desc{font-size:14px;color:var(--sub);margin:0;text-align:left;line-height:1.75;}
+
+  .attend-box{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;margin-top:24px;
+  }
+  .attend-row{display:flex;gap:16px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line);flex-wrap:wrap;}
+  .attend-row:last-child{border-bottom:none;}
+  .attend-date{font-weight:800;font-size:15px;color:var(--accent-dark);min-width:150px;}
+  .attend-names{font-size:15px;}
+  .attend-names .tbd{color:var(--alert);font-weight:700;}
+
+  /* ---------- lists ---------- */
+  ul.plain{margin:0;padding-left:1.25em;}
+  ul.plain li{margin:.4em 0;}
+  ol.plain{margin:0;padding-left:1.4em;}
+  ol.plain li{margin:.4em 0;}
+
+  ul.check{list-style:none;margin:0;padding:0;}
+  ul.check li{position:relative;padding-left:30px;margin:.7em 0;}
+  ul.check li::before{
+    content:"";position:absolute;left:0;top:.55em;width:16px;height:16px;
+    border:2px solid var(--accent);border-radius:4px;
+  }
+  ul.check li strong{font-weight:800;}
+
+  /* ---------- warning ---------- */
+  .warn{
+    background:var(--alert-soft);border:2px solid var(--alert);border-radius:var(--radius);
+    padding:22px 24px;margin-top:28px;display:flex;gap:16px;align-items:flex-start;
+  }
+  .warn svg{width:26px;height:26px;color:var(--alert);flex:none;margin-top:2px;}
+  .warn .w-title{font-size:17px;font-weight:800;color:var(--alert);margin:0 0 6px;}
+  .warn p{margin:0;font-size:15px;}
+
+  /* ---------- copy blocks ---------- */
+  .copy-block{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    margin-bottom:24px;overflow:hidden;
+  }
+  .cb-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 20px;background:var(--soft2);border-bottom:1px solid var(--line);
+  }
+  .cb-title{font-size:16px;font-weight:800;margin:0;}
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--accent);background:#fff;color:var(--accent);
+    font-size:13px;font-weight:800;padding:7px 14px;border-radius:8px;cursor:pointer;
+    font-family:inherit;transition:background .15s,color .15s,border-color .15s;white-space:nowrap;
+  }
+  .copy-btn:hover{background:var(--accent);color:#fff;}
+  .copy-btn svg{width:14px;height:14px;}
+  .copy-btn.copied{background:var(--good);border-color:var(--good);color:#fff;}
+  .copy-btn.failed{background:var(--alert);border-color:var(--alert);color:#fff;}
+  .cb-body{padding:22px 24px;font-size:15px;line-height:1.9;white-space:pre-wrap;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--accent-dark);color:#fff;padding:48px 0;}
+  footer .f-name{font-size:18px;font-weight:800;margin:0 0 8px;}
+  footer .f-note{font-size:14px;color:#c3d6f2;margin:0;}
+  footer .f-badge{
+    display:inline-block;border:1px solid #6f9de6;color:#fff;font-size:11px;font-weight:800;
+    letter-spacing:.16em;padding:3px 12px;border-radius:4px;margin-bottom:16px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:820px){
+    .grid3,.mentor-grid,.link-row{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:640px){
+    body{font-size:15px;}
+    .wrap{padding:0 18px;}
+    section{padding:56px 0;}
+    h2.sec-title{font-size:24px;}
+    h3.sub-title{font-size:18px;margin-top:34px;}
+    .hero h1{font-size:27px;}
+    .hero .hero-sub{font-size:16px;}
+    .hero-body{padding-top:32px;}
+    .grid2,.grid3,.mentor-grid,.link-row{grid-template-columns:1fr;}
+    .info-box dl{grid-template-columns:1fr;gap:2px 0;}
+    .info-box dd{margin-bottom:10px;}
+    .mentor .m-role{min-height:0;}
+    .attend-date{min-width:0;}
+    .cb-head{flex-direction:column;align-items:flex-start;}
+    .conf-bar .wrap{gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ CONFIDENTIAL バー ============ -->
+<div class="conf-bar">
+  <div class="wrap">
+    <span class="badge-conf">CONFIDENTIAL</span>
+    <span class="conf-note">関係者限定資料 ／ 社外への転送・公開はご遠慮ください</span>
+  </div>
+</div>
+
+<!-- ============ 1. ヒーロー ============ -->
+<header class="hero">
+  <div class="kv">
+    <img src="/hackathon-plan/kv.png" alt="他者想像型ハッカソン「これ、変じゃない？をデジタルで解決！」キービジュアル">
+  </div>
+  <div class="wrap hero-body">
+    <h1>想像型ハッカソン 運営計画</h1>
+    <p class="hero-sub">富山市主催 国際ガールズデー記念イベント</p>
+    <p class="hero-meta"><strong>株式会社ネルフィン</strong>　／　作成日：2026年8月4日</p>
+
+    <div class="link-row">
+      <a class="link-btn" id="link-kickoff" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="lb-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          キックオフスライド
+        </span>
+        <span class="lb-desc">当日投影し、Slackで参加者へ共有。セットアップ手順・開発の進め方も収録</span>
+      </a>
+      <a class="link-btn" id="link-ai" href="#" target="_blank" rel="noopener noreferrer">
+        <span class="lb-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          質問対応AI
+        </span>
+        <span class="lb-desc">参加者からの一次質問を受ける専用ChatGPT</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 2. イベント概要 ============ -->
+<section id="overview">
+  <div class="wrap">
+    <span class="sec-num">SECTION 01</span>
+    <h2 class="sec-title">イベント概要</h2>
+    <p class="lead">キックオフから最終プレゼンテーションまで、約2ヶ月間の開発期間を挟んだ3日程で構成します。</p>
+
+    <div class="grid3">
+      <div class="card date-card">
+        <div class="kicker">KICK OFF</div>
+        <p class="date">8月10日<span class="small">（月）</span></p>
+        <p class="time">13:00 – 16:45</p>
+        <p class="place">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          CiC 3階 研修室
+        </p>
+      </div>
+      <div class="card date-card">
+        <div class="kicker">MID REVIEW</div>
+        <p class="date">9月12日<span class="small">（土）</span></p>
+        <p class="time">13:00 – 16:00</p>
+        <p class="place">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          中間報告会／オンライン開催
+        </p>
+      </div>
+      <div class="card date-card">
+        <div class="kicker">FINAL</div>
+        <p class="date">10月11日<span class="small">（日）</span></p>
+        <p class="time">14:30 – 15:50</p>
+        <p class="place">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          グランドプラザ
+        </p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <dl>
+        <dt>テーマ</dt>
+        <dd>性別にまつわる「モヤっと」をWebサービスで解決する</dd>
+        <dt>参加チーム数</dt>
+        <dd>4〜5チームを想定</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 役割分担 ============ -->
+<section id="roles">
+  <div class="wrap">
+    <span class="sec-num">SECTION 02</span>
+    <h2 class="sec-title">役割分担</h2>
+    <p class="lead">株式会社Asian Bridge様と株式会社ネルフィンの分担は下記の通りです。</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:34%">項目</th>
+            <th style="width:33%">Asian Bridge様</th>
+            <th style="width:33%">ネルフィン</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>広報物・ページの整備</td>
+            <td><span class="owner owner-ab">担当</span></td>
+            <td class="muted">—</td>
+          </tr>
+          <tr>
+            <td>集客支援</td>
+            <td class="muted">—</td>
+            <td><span class="owner owner-nl">担当</span><span class="note">学生ネットワーク経由で後押し</span></td>
+          </tr>
+          <tr>
+            <td>キックオフのプログラム進行</td>
+            <td class="muted">—</td>
+            <td><span class="owner owner-nl">担当</span></td>
+          </tr>
+          <tr>
+            <td>キックオフ当日の司会進行・設営</td>
+            <td><span class="owner owner-ab">担当</span><span class="note">全体運営を担当</span></td>
+            <td><span class="owner owner-nl">担当</span><span class="note">開発部分を担当</span></td>
+          </tr>
+          <tr>
+            <td>開発期間中のメンタリング・進捗管理</td>
+            <td class="muted">—</td>
+            <td><span class="owner owner-nl">担当</span></td>
+          </tr>
+          <tr>
+            <td>中間報告会の運営</td>
+            <td class="muted">—</td>
+            <td><span class="owner owner-nl">担当</span></td>
+          </tr>
+          <tr>
+            <td>進捗発信</td>
+            <td><span class="owner owner-ab">メイン</span></td>
+            <td><span class="owner owner-nl">素材提供</span></td>
+          </tr>
+          <tr>
+            <td>最終プレゼン当日の準備・進行</td>
+            <td><span class="owner owner-ab">担当</span></td>
+            <td class="muted">—</td>
+          </tr>
+          <tr>
+            <td>最終プレゼン当日のチーム引率・サポート</td>
+            <td class="muted">—</td>
+            <td><span class="owner owner-nl">担当</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. メンター体制 ============ -->
+<section id="mentors">
+  <div class="wrap">
+    <span class="sec-num">SECTION 03</span>
+    <h2 class="sec-title">メンター体制</h2>
+    <p class="lead">ネルフィンから5名のメンターが参加し、開発期間を通じてチームをサポートします。</p>
+
+    <div class="mentor-grid">
+      <div class="mentor">
+        <div class="avatar">油</div>
+        <p class="m-name">油谷</p>
+        <p class="m-role">株式会社ネルフィン 代表／事務局統括 兼務</p>
+        <p class="m-desc">高校在学中に起業し、現在2社を経営。AIを活用した開発支援が専門。</p>
+      </div>
+      <div class="mentor">
+        <div class="avatar">平</div>
+        <p class="m-name">平野</p>
+        <p class="m-role">メンター</p>
+        <p class="m-desc">バイブコーディングでのWebサイト制作経験多数。</p>
+      </div>
+      <div class="mentor">
+        <div class="avatar">伊</div>
+        <p class="m-name">伊藤</p>
+        <p class="m-role">メンター</p>
+        <p class="m-desc">AIでのサービス開発経験があり、社内システムの販売経験もあり。</p>
+      </div>
+      <div class="mentor">
+        <div class="avatar">西</div>
+        <p class="m-name">西川</p>
+        <p class="m-role">メンター</p>
+        <p class="m-desc">情報システム工学科4年・高専卒。プログラミング教室の講師経験あり。</p>
+      </div>
+      <div class="mentor">
+        <div class="avatar">鈴</div>
+        <p class="m-name">鈴木</p>
+        <p class="m-role">メンター</p>
+        <p class="m-desc">情報システム工学科4年。AIコーディングを日常的に活用。</p>
+      </div>
+    </div>
+
+    <div class="attend-box">
+      <h4>参加日一覧</h4>
+      <div class="attend-row">
+        <span class="attend-date">8月10日（月）キックオフ</span>
+        <span class="attend-names">油谷・平野・伊藤・西川 の4名</span>
+      </div>
+      <div class="attend-row">
+        <span class="attend-date">9月12日（土）中間報告会</span>
+        <span class="attend-names">油谷・平野・鈴木・伊藤 の4名　＋　<span class="tbd">西川は調整中</span></span>
+      </div>
+    </div>
+
+    <h3 class="sub-title">メンタリングの方針</h3>
+    <div class="grid2">
+      <div class="card">
+        <div class="kicker">HOW TO MENTOR</div>
+        <h3>メンタリングをどう行うか</h3>
+        <ul class="plain">
+          <li>メンターは特定チームの専任制にせず、<strong>全チームの開発状況をメンター全員で共有</strong>しながらサポートします。</li>
+          <li>Slackの個別チャンネルで、いつでも質問を受け付けます。</li>
+          <li>週次で進捗を確認し、希望チームには<strong>週1回まで30分のオンライン定例</strong>を実施します。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">HOW TO BUILD</div>
+        <h3>開発をどう進めさせるか</h3>
+        <ul class="plain">
+          <li><strong>AIを使った開発を基本とします。</strong>キックオフでワークシートを使い、アイデアを<strong>プロンプト（指示文）まで落とし込んで</strong>その日のうちに開発を開始させます。</li>
+          <li><strong>Codexへの日本語指示</strong>を開発の基本とし、参加者がコマンドを覚えなくても進められる形にします。</li>
+          <li>ワークシートは開発期間中も更新しながら使い、中間報告会での軌道修正に活用します。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. キックオフ運営計画 ============ -->
+<section id="kickoff">
+  <div class="wrap">
+    <span class="sec-num">SECTION 04</span>
+    <h2 class="sec-title">キックオフ運営計画</h2>
+    <p class="lead">8月10日（月）13:00 – 16:45／CiC 3階 研修室。当日のタイムテーブルは下記の通りです。</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%">時間</th>
+            <th style="width:57%">内容</th>
+            <th style="width:25%">担当</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="need-check">
+            <td class="time-cell">13:00 – 13:15</td>
+            <td>オープニング・イベント趣旨説明<span class="flag-check">要確認</span></td>
+            <td><span class="owner owner-ab">Asian Bridge様（想定）</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">13:15 – 13:45</td>
+            <td>自己紹介・アイスブレイク</td>
+            <td><span class="owner owner-nl">ネルフィン</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">13:45 – 14:00</td>
+            <td>メンター紹介・開発期間の全体像の説明</td>
+            <td><span class="owner owner-nl">ネルフィン</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">14:00 – 14:20</td>
+            <td>セットアップ確認<span class="note">CodexとGitHubをその場で一緒にセットアップ</span></td>
+            <td><span class="owner owner-nl">ネルフィン</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">14:20 – 14:45</td>
+            <td>Codex・GitHubの説明と実演デモ</td>
+            <td><span class="owner owner-nl">ネルフィン</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">14:45 – 14:55</td>
+            <td>休憩</td>
+            <td class="muted">—</td>
+          </tr>
+          <tr>
+            <td class="time-cell">14:55 – 15:05</td>
+            <td>開発テーマの再確認</td>
+            <td><span class="owner owner-nl">ネルフィン</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">15:05 – 16:10</td>
+            <td>チームワーク<span class="note">ワークシートを使ってアイデアをプロンプト（指示文）まで落とし込み、開発を開始。メンターが巡回サポート。</span></td>
+            <td><span class="owner owner-nl">ネルフィン</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">16:10 – 16:30</td>
+            <td>チームごとの方向性ミニ発表</td>
+            <td><span class="owner owner-nl">ネルフィン</span></td>
+          </tr>
+          <tr>
+            <td class="time-cell">16:30 – 16:45</td>
+            <td>開発期間の動き方の案内・クロージング<span class="note">本スライドをSlackの全体チャンネルで共有し、開発期間中いつでも参照できる旨を案内</span></td>
+            <td><span class="owner owner-nl">ネルフィン</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 開発期間の運営 ============ -->
+<section id="operation">
+  <div class="wrap">
+    <span class="sec-num">SECTION 05</span>
+    <h2 class="sec-title">開発期間の運営</h2>
+    <p class="lead">キックオフ翌日から最終プレゼンまでの約2ヶ月間、下記の体制で運営します。</p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="kicker">01 — TOOLS</div>
+        <h3>使用サービス</h3>
+        <ul class="plain">
+          <li>開発コミュニケーションは<img class="inline-logo" src="/hackathon-plan/logos/slack.jpg" alt=""><strong>Slack</strong>、オンラインミーティングは<strong>Google Meet</strong>を使用します。</li>
+          <li>いずれも<strong>ネルフィンが契約しているもの</strong>を発行し、参加者に提供します。</li>
+          <li>Slackは「チームごとの個別チャンネル」「全体チャンネル」「雑談チャンネル」の3種類を作成します。</li>
+          <li><strong>キックオフスライドは全体チャンネルで共有</strong>し、開発期間中いつでも参照できるようにします。セットアップ手順や開発の進め方はこのスライドに集約するため、別途のナレッジサイトは用意しません。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">02 — WEEKLY</div>
+        <h3>週次の進捗報告</h3>
+        <ul class="plain">
+          <li>毎週日曜までに、各チームが個別チャンネルへ下記3項目のテンプレートで投稿します。
+            <ul class="plain">
+              <li>今週やったこと</li>
+              <li>来週やること</li>
+              <li>困っていること</li>
+            </ul>
+          </li>
+          <li>希望チームは<strong>週1回まで30分のGoogle Meet定例</strong>をSlackで依頼できます。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">03 — SUPPORT</div>
+        <h3>質問対応の2ステップ</h3>
+        <ul class="plain">
+          <li><strong>STEP 1</strong>：軽微な質問は、キックオフスライドの内容を学習させた<img class="inline-logo" src="/hackathon-plan/logos/chatgpt.png" alt=""><strong>専用のChatGPT</strong>がまず対応します。</li>
+          <li><strong>STEP 2</strong>：解決しない場合に、メンターが対応します。</li>
+        </ul>
+        <p class="small muted" style="margin-top:12px;">※ 参加者は、Slackで共有したキックオフスライドをいつでも参照できます。</p>
+      </div>
+      <div class="card">
+        <div class="kicker">04 — ESCALATION</div>
+        <h3>エスカレーションフロー</h3>
+        <ul class="plain">
+          <li>参加者のトラブルや大幅な進捗遅延が起きた場合は、担当メンターから<strong>事務局統括の油谷に集約</strong>します。</li>
+          <li>必要に応じて、ネルフィンからAsian Bridge様へ報告・相談を行います。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. ツールとルール ============ -->
+<section id="tools">
+  <div class="wrap">
+    <span class="sec-num">SECTION 06</span>
+    <h2 class="sec-title">開発に使用するツールとルール</h2>
+    <p class="lead">参加者が迷わず開発に集中できるよう、使用ツールを4つに絞り、運用ルールを定めます。</p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="kicker">01</div>
+        <div class="tool-head">
+          <img class="tool-logo" src="/hackathon-plan/logos/github.jpg" alt="GitHub ロゴ">
+          <h3>GitHub</h3>
+        </div>
+        <p>チームごとのリポジトリを<strong>メンターが作成</strong>し、全メンバーを招待します。</p>
+        <h4>運用ルール</h4>
+        <ul class="plain">
+          <li>全員が<strong>mainブランチ</strong>で作業する</li>
+          <li>作業を始める前に、必ず最新を取得する</li>
+          <li>キリのよいところで、こまめに保存する</li>
+          <li>同じファイルを同時に編集しないよう担当を分ける</li>
+          <li>コンフリクトが発生した場合は<strong>Codexに解消させる</strong></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">02</div>
+        <div class="tool-head">
+          <img class="tool-logo" src="/hackathon-plan/logos/codex.png" alt="Codex ロゴ">
+          <h3>Codex</h3>
+        </div>
+        <p>開発の主軸となる、<strong>ChatGPTのAIコーディングツール</strong>です。参加者は<strong>日本語の指示だけ</strong>で、開発から保存まで行えます。</p>
+      </div>
+      <div class="card">
+        <div class="kicker">03</div>
+        <div class="tool-head">
+          <img class="tool-logo" src="/hackathon-plan/logos/supabase.webp" alt="Supabase ロゴ">
+          <h3>Supabase</h3>
+        </div>
+        <p>データベースや認証が必要なチームに案内するサービスです。</p>
+        <ul class="plain">
+          <li>参加者が利用してよい外部ツールは<strong>Supabaseのみ</strong>とします。</li>
+          <li>登録はチーム自身で行い、使い方は運営が案内します。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">04</div>
+        <div class="tool-head">
+          <img class="tool-logo is-wordmark" src="/hackathon-plan/logos/vercel.png" alt="Vercel ロゴ">
+          <h3 class="sr-only">Vercel</h3>
+        </div>
+        <p>アプリの公開に使用するサービスです。公開作業は<strong>運営主導でサポート</strong>します。</p>
+      </div>
+    </div>
+
+    <div class="warn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <div>
+        <p class="w-title">参加者が自分でサーバーを契約してアップロードすることは禁止です</p>
+        <p>公開先はVercelに統一し、公開作業は必ず運営がサポートします。参加者による個別のサーバー契約・アップロードは行わないよう、キックオフで明確に案内します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. 全体スケジュールと提出ルール ============ -->
+<section id="schedule">
+  <div class="wrap">
+    <span class="sec-num">SECTION 07</span>
+    <h2 class="sec-title">全体スケジュールと提出ルール</h2>
+    <p class="lead">8月10日のキックオフから10月11日の最終プレゼンテーションまでの流れです。</p>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%">時期</th>
+            <th style="width:24%">内容</th>
+            <th style="width:54%">詳細</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-cell">8月10日（月）</td>
+            <td><strong>キックオフ</strong></td>
+            <td>アイデア決定と開発開始</td>
+          </tr>
+          <tr>
+            <td class="time-cell">8月中</td>
+            <td>プロトタイプ開発</td>
+            <td>週次メンタリング</td>
+          </tr>
+          <tr>
+            <td class="time-cell">9月12日（土）</td>
+            <td><strong>中間報告会</strong></td>
+            <td>途中経過の発表。あわせて、アプリの公開方法とプレゼン資料の作成方法を運営が指導</td>
+          </tr>
+          <tr>
+            <td class="time-cell">9月後半</td>
+            <td>ブラッシュアップ</td>
+            <td>中間報告を踏まえた改善</td>
+          </tr>
+          <tr>
+            <td class="time-cell">10月頭</td>
+            <td>仕上げ</td>
+            <td>プレゼン資料制作、運営主導でのアプリ公開サポート</td>
+          </tr>
+          <tr>
+            <td class="time-cell">10月11日（日）</td>
+            <td><strong>最終プレゼンテーション</strong></td>
+            <td>来場者が実際にアプリを体験</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box">
+      <h4>提出ルール</h4>
+      <ul class="plain">
+        <li><strong>プレゼン資料の形式は自由</strong>とし、最終的にネルフィンがPowerPoint形式に整えてAsian Bridge様へ共有します。</li>
+        <li>プレゼン資料の提出期限は、最終プレゼン2日前の<strong>10月9日（金）18:00</strong>とします。</li>
+        <li>アプリ本体はQRコードに反映されていれば発表直前まで編集できるため、<strong>資料提出後もアプリの修正は継続可能</strong>です。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. 参加者への事前連絡 ============ -->
+<section id="notice">
+  <div class="wrap">
+    <span class="sec-num">SECTION 08</span>
+    <h2 class="sec-title">参加者への事前連絡</h2>
+    <p class="lead">下記の文面は、コピーボタンでそのままSlackやメールに貼り付けてご利用いただけます。</p>
+
+    <div class="copy-block">
+      <div class="cb-head">
+        <p class="cb-title">① 事前準備のお願い</p>
+        <button type="button" class="copy-btn" data-copy-target="copy-text-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">コピー</span>
+        </button>
+      </div>
+      <div class="cb-body" id="copy-text-1">【事前準備のお願い】
+
+キックオフまでに、以下の4つの準備をお願いします。
+
+1. ChatGPTのアカウント作成（無料プランで大丈夫です）
+2. GitHubのアカウント作成と、作成したユーザーIDのご回答（回答フォームは別途ご案内します）
+3. Codexのインストール
+4. Gitのインストール（Windowsの方は公式サイトからインストール、Macの方は標準搭載の場合が多いです）
+
+分からないことがあれば、当日メンターが一緒にセットアップしますのでご安心ください。</div>
+    </div>
+
+    <div class="copy-block">
+      <div class="cb-head">
+        <p class="cb-title">② 持ち物のご案内</p>
+        <button type="button" class="copy-btn" data-copy-target="copy-text-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">コピー</span>
+        </button>
+      </div>
+      <div class="cb-body" id="copy-text-2">【持ち物のご案内】
+
+WindowsまたはMacのノートパソコンと、充電器をお持ちください。
+
+パソコンを持ってこられない場合は、お手数ですが事前に運営までご連絡ください。</div>
+    </div>
+
+    <p class="small muted" style="margin-top:20px;">※ 運営向け補足：セットアップ手順の詳細はキックオフスライドに収録し、Slackの全体チャンネルで参加者へ共有します。</p>
+  </div>
+</section>
+
+<!-- ============ 10. 事前タスクと確認事項 ============ -->
+<section id="todo">
+  <div class="wrap">
+    <span class="sec-num">SECTION 09</span>
+    <h2 class="sec-title">事前タスクと確認事項</h2>
+    <p class="lead">キックオフまでに完了させるタスクと、Asian Bridge様へお願いしたい事項です。</p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="kicker">NELFIN</div>
+        <h3>ネルフィン側の事前タスク</h3>
+        <ul class="check">
+          <li>Slackワークスペースとチャンネルの作成</li>
+          <li>チーム編成確定後、<strong>キックオフ前日まで</strong>にメンターがチームごとのGitHubリポジトリを作成し、全メンバーを招待</li>
+          <li>質問対応用ChatGPTの構築（キックオフスライドの内容を学習させる）</li>
+          <li>キックオフスライドとワークシートの作成<br><span class="small muted">セットアップ手順・開発の進め方を収録し、開発期間中の参照資料を兼ねる内容にする</span></li>
+          <li>キックオフ後、スライドをSlackの全体チャンネルで参加者へ共有</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">ASIAN BRIDGE</div>
+        <h3>Asian Bridge様への確認・依頼事項</h3>
+        <ul class="check">
+          <li><strong>申込状況とチーム編成情報の共有</strong><br><span class="small muted">Slackチャンネル作成とリポジトリ準備に必要です。</span></li>
+          <li><strong>キックオフ当日の司会進行・設営の担当確認</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ フッター ============ -->
+<footer>
+  <div class="wrap">
+    <span class="f-badge">CONFIDENTIAL</span>
+    <p class="f-name">株式会社ネルフィン</p>
+    <p class="f-note">本資料は関係者限定の資料です。社外への転送・公開はご遠慮ください。</p>
+  </div>
+</footer>
+
+<script>
+  // ---- 関連資料リンクの割り当て ----
+  document.getElementById('link-kickoff').href = LINKS.kickoffSlide;
+  document.getElementById('link-ai').href = LINKS.questionAI;
+
+  // ---- コピーボタン ----
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.dataset.copyTarget);
+      if (!target) return;
+      var text = target.innerText;
+
+      var done = function () {
+        btn.classList.remove('failed');
+        btn.classList.add('copied');
+        btn.querySelector('.btn-label').textContent = 'コピーしました';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          btn.querySelector('.btn-label').textContent = 'コピー';
+        }, 2000);
+      };
+      var fail = function () {
+        btn.classList.add('failed');
+        btn.querySelector('.btn-label').textContent = 'コピーできません';
+        setTimeout(function () {
+          btn.classList.remove('failed');
+          btn.querySelector('.btn-label').textContent = 'コピー';
+        }, 2000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          legacyCopy(text) ? done() : fail();
+        });
+      } else {
+        legacyCopy(text) ? done() : fail();
+      }
+    });
+  });
+
+  // http アクセス時などクリップボードAPIが使えない場合のフォールバック
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+</script>
+
+</body>
+</html>
